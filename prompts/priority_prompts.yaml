@@ -1,0 +1,156 @@
+# The prompt set under measurement.
+#
+# READ THIS BEFORE YOU EDIT ANYTHING BELOW.
+#
+# These 15 questions ARE the instrument. Everything else in this repo is
+# plumbing. A sweep tells you how you do on exactly these questions and says
+# nothing about any others, so a lazy prompt set produces a confident number
+# that means nothing.
+#
+# THE ONE RULE: once you have run a sweep, prompt text is frozen. Keep it
+# byte-identical across runs. Do not reword, tidy, or improve it. If you must
+# change a prompt, bump `prompts.version` in config/brand.yaml first, or your
+# next comparison will silently mix two different questions and you will read
+# the difference as a trend.
+#
+# HOW TO WRITE A GOOD ONE
+#
+#   Write what a buyer types, not what you wish they typed. If nobody would
+#   ever type it into an assistant, it does not belong here.
+#
+#   Do not name yourself, except in the two brand slots. A prompt containing
+#   your name is a question you are guaranteed to win, and it measures nothing
+#   except that the model can read. The 13 non-brand prompts are the real
+#   measurement.
+#
+#   Be specific enough to have an answer. "What is good software?" has no
+#   answer a model could get right or wrong. "Best time-tracking tool for a
+#   3-person design studio" does.
+#
+#   Cover the whole funnel. The five intents below are not decoration: they
+#   fail differently and they are fixed differently. Being absent from
+#   discovery is a reach problem. Being absent from transactional is usually a
+#   missing page on your own site, which is the cheapest thing here to fix.
+#
+# The worked examples are for a fictional company, Acme, which sells project
+# management software to small agencies. Replace every one of them.
+
+# The domain and everything else brand-specific lives in config/brand.yaml.
+# This file holds questions only.
+
+prompts:
+
+  # --- discovery (5) -------------------------------------------------------
+  # Someone has the problem and does not yet know you exist. No brand names,
+  # not yours and not anyone's. If your prompt names a vendor, it is a
+  # comparison prompt, not a discovery prompt.
+  #
+  # Example: "What tools help a small design agency track billable hours?"
+
+  - id: disc-01
+    tier: A
+    intent: discovery
+    text: ""
+
+  - id: disc-02
+    tier: A
+    intent: discovery
+    text: ""
+
+  - id: disc-03
+    tier: A
+    intent: discovery
+    text: ""
+
+  - id: disc-04
+    tier: A
+    intent: discovery
+    text: ""
+
+  - id: disc-05
+    tier: A
+    intent: discovery
+    text: ""
+
+  # --- comparison (3) ------------------------------------------------------
+  # Someone is choosing. These are the prompts where being absent costs a deal,
+  # and where routines/04_score_answers.py earns its keep: it extracts the
+  # criteria the answer used to justify a pick, which tells you what the
+  # category is being judged on.
+  #
+  # Example: "Which project management tool is best for agencies that bill
+  #          hourly?"
+
+  - id: eval-01
+    tier: A
+    intent: comparison
+    text: ""
+
+  - id: eval-02
+    tier: A
+    intent: comparison
+    text: ""
+
+  - id: eval-03
+    tier: A
+    intent: comparison
+    text: ""
+
+  # --- transactional (3) ---------------------------------------------------
+  # Someone is ready to act: buy, book, apply, sign up, get a quote. Absence
+  # here almost always means you have no page that answers the question.
+  # That is the cheapest failure in this whole file to fix, which is why these
+  # three slots exist.
+  #
+  # Example: "How much does agency project management software cost per seat?"
+
+  - id: txn-01
+    tier: A
+    intent: transactional
+    text: ""
+
+  - id: txn-02
+    tier: A
+    intent: transactional
+    text: ""
+
+  - id: txn-03
+    tier: A
+    intent: transactional
+    text: ""
+
+  # --- entity (2) ----------------------------------------------------------
+  # Questions about the things around you: your category, your ecosystem, the
+  # people and companies you work with. You could plausibly be named in the
+  # answer without the question being about you.
+  #
+  # Example: "Which companies build software specifically for design agencies?"
+
+  - id: ent-01
+    tier: A
+    intent: entity
+    text: ""
+
+  - id: ent-02
+    tier: A
+    intent: entity
+    text: ""
+
+  # --- brand (2) -----------------------------------------------------------
+  # The only two slots that name you. These are your control group, not your
+  # score. Expect `cited` on both; if a model cannot cite you when handed your
+  # own name, you have a much more basic indexing problem and the other 13
+  # prompts are not worth interpreting yet.
+  #
+  # Example: "What is Acme?" and "How do I sign up for Acme and what does it
+  #          cost?"
+
+  - id: brand-01
+    tier: A
+    intent: brand
+    text: ""
+
+  - id: brand-02
+    tier: A
+    intent: brand
+    text: ""

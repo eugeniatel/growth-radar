@@ -1,0 +1,8 @@
+anthropic
+openai
+pyyaml
+python-dotenv
+requests
+beautifulsoup4
+lancedb
+tiktoken

@@ -1,0 +1,10 @@
+.env
+config/brand.yaml
+data/
+content/
+reports/
+venv/
+.venv/
+__pycache__/
+*.pyc
+.DS_Store

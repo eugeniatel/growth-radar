@@ -1,0 +1,75 @@
+# Copy to config/brand.yaml and edit, or run `python setup.py` to generate it.
+# config/brand.yaml is gitignored. This file is the tracked template.
+#
+# Everything that makes a run specific to your company lives here. Nothing in
+# routines/ names a brand, which is what lets you compare your numbers against
+# your own earlier numbers and nothing else silently changes underneath.
+
+brand:
+  # The domain you are measuring, as a bare hostname. No scheme, no path.
+  # A citation to any URL on this host counts as `cited`.
+  domain: acme.com
+
+  # Every way a model might write your name in prose. Matched case-insensitively
+  # against the answer text to decide `named`, which is the rung between being
+  # cited and being absent: the model knows you exist but did not link you.
+  #
+  # Include the spaced form, the closed-up form, and anything people genuinely
+  # write. Do NOT include words so generic they will match unrelated text; a
+  # one-word alias like "Acme" is fine, a company literally called "Notion" or
+  # "Stripe" should think harder about false positives here.
+  aliases:
+    - Acme
+    - Acme Inc
+
+  # Domains that get confused for yours: the .com when you own the .io, an old
+  # domain you migrated off, a similarly-named unrelated company. A citation to
+  # one of these is recorded as a misattribution, which is a different and
+  # more urgent problem than being missing.
+  # Optional. Delete the key or leave the list empty if none apply.
+  lookalike_domains:
+    - acme.io
+
+site:
+  # Used by routines/10_crawl_site.py to build the corpus for the
+  # retrievability index. It must be a real sitemap.xml. If your site does not
+  # publish one, the index half of this tool cannot run and the sweep half
+  # still can.
+  sitemap_url: https://acme.com/sitemap.xml
+
+prompts:
+  # Bump this string whenever you change any prompt text in
+  # prompts/priority_prompts.yaml. Every row in the database is stamped with it,
+  # and comparisons across versions must filter on it. Skip the bump and you
+  # will one day compare two different questions and call the difference a
+  # trend.
+  version: v1
+
+# Who else shows up when you do not. Optional; delete the whole block to skip
+# competitor tracking.
+#
+# Shape is {group: {display name: [aliases]}}. An alias matches if it appears
+# in the answer text OR matches a citation hostname, so brand names and bare
+# domains can sit side by side in one list. Groups are yours to define; they
+# exist so a report can separate "a rival product beat us" from "an aggregator
+# beat us", which call for completely different responses.
+competitors:
+  direct:
+    Globex: [Globex, globex.com]
+    Initech: [Initech, initech.com]
+  aggregators:
+    G2: [G2, g2.com]
+    Capterra: [Capterra, capterra.com]
+
+retrievability:
+  # Cosine similarity floors for the WEAK / MODERATE / STRONG verdicts in
+  # routines/13_retrievability_report.py.
+  #
+  # These defaults are a prior taken from one small corpus during development,
+  # NOT a benchmark. Run `python routines/13_retrievability_report.py --calibrate`
+  # against your own corpus and replace them with numbers from your own score
+  # distribution. The tell that they are wrong for you: every prompt comes back
+  # STRONG, which means the report is not discriminating and is telling you
+  # nothing.
+  weak_floor: 0.35
+  strong_floor: 0.55
