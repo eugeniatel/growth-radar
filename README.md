@@ -38,8 +38,8 @@ corpus answers weakly is a content gap, and you now know which page to write.
 
 ## Setup
 
-    git clone https://github.com/eugeniatel/growth-radar
-    cd growth-radar
+    git clone https://github.com/eugeniatel/llm-visibility
+    cd llm-visibility
     python3 -m venv venv && source venv/bin/activate
     pip install -r requirements.txt
     python setup.py

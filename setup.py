@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Interactive first-run setup for Growth Radar.
+"""Interactive first-run setup for LLM Visibility.
 
 Writes config/brand.yaml and .env, then proves both API keys actually work
 before you spend anything on a sweep. A wrong key should fail here, in two
@@ -234,13 +234,14 @@ def check_keys():
 # --- main -------------------------------------------------------------------
 
 def main():
-    parser = argparse.ArgumentParser(description="First-run setup for Growth Radar.")
+    parser = argparse.ArgumentParser(
+        description="First-run setup for LLM Visibility.")
     parser.add_argument("--force", action="store_true",
                         help="overwrite an existing config/brand.yaml")
     args = parser.parse_args()
 
     say()
-    say("Growth Radar setup")
+    say("LLM Visibility setup")
     say("Measures whether AI assistants surface your brand, and diagnoses why not.")
 
     if CONFIG_PATH.exists() and not args.force:

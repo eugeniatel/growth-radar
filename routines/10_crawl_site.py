@@ -35,8 +35,8 @@ SITEMAP_URL = config("site.sitemap_url")
 
 REQUEST_DELAY = 1.0  # seconds between any two requests
 TIMEOUT = 20
-USER_AGENT = ("growth-radar/1.0 (local research crawler; "
-              "+https://github.com/eugeniatel/growth-radar)")
+USER_AGENT = ("llm-visibility/1.0 (local research crawler; "
+              "+https://github.com/eugeniatel/llm-visibility)")
 
 ROOT = Path(__file__).resolve().parent.parent
 SITE_DIR = ROOT / "content" / "site"
