@@ -30,6 +30,36 @@ better spent on iterations within a run than on more runs. And a series
 sampled too finely invites reading noise as trend, which is the specific error
 temperature 1.0 exists to make visible rather than to hide.
 
+### Scheduling a tripwire
+
+That reasoning argues against a scheduled measurement. It does not argue
+against a scheduled tripwire, which is a different thing and worth having once
+your prompt set is frozen.
+
+A tripwire is sized to notice that something moved and to hand off to a heavier
+run when it does. `python routines/01_sweep.py --n 1` weekly, on cron, launchd
+or any agent runner, delivered to a chat channel. One call per prompt per
+provider, roughly a dollar. It is not a measurement and must never be read as
+one: at `--n 1` there is no distribution, so a prompt flipping is a single
+observation.
+
+Alert on three conditions and nothing else:
+
+- any non-brand prompt returns `cited` or `named`
+- a brand prompt returns anything other than `cited`
+- the script errors, in which case send the command, exit code, stderr and
+  stdout rather than staying silent
+
+When the tripwire fires, run `--n 3` the same day to confirm the signal and
+estimate a rate, and write the result into your change log.
+
+Two constraints keep the automation from corrupting the instrument. Hold `--n`
+fixed across scheduled runs, because sample size is part of the measurement and
+a varying one makes the series incomparable. And never let an automated job
+edit prompt text, bump `prompts.version`, or change a model. Every change to
+the instrument is a human decision, recorded, or the frozen-config discipline
+that makes the series meaningful is gone.
+
 ## 3. Inputs
 
 Fifteen prompts in `prompts/priority_prompts.yaml`, each with an id, a tier, an

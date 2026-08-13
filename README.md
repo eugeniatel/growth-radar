@@ -101,6 +101,57 @@ where you shipped nothing. Movement during a quiet period is evidence about the
 index or the competitive field rather than about you, and you can only conclude
 that if the absence of change was written down.
 
+### Automating it anyway
+
+Manual is the default, not a prohibition. Once your prompt set is frozen and
+you have two or three sweeps behind you, a scheduled run is reasonable and the
+scripts need nothing added to support it.
+
+The shape that works is a cheap weekly tripwire plus a manual heavier run. Put
+`python routines/01_sweep.py --n 1` on cron, launchd, or whatever agent runner
+you already have, pipe the result into a chat channel, and treat it as a smoke
+alarm rather than a measurement. At `--n 1` it is one call per prompt per
+provider and costs about a dollar.
+
+Three alert conditions are worth wiring up, and they are all you need:
+
+- Any non-brand prompt returns `cited` or `named`. Something moved. Follow up
+  the same day with `--n 3` to confirm the signal and estimate a rate.
+- A brand prompt returns anything other than `cited`. That is an indexing
+  problem and it is urgent.
+- The script errors. Send the full command, exit code, stderr and stdout to the
+  channel. Silence on a failed run is worse than a noisy alert, because a cron
+  job that quietly stopped working reads as "nothing changed" for weeks.
+
+Two rules to keep the automation from corrupting the instrument. Run the
+scheduled sweep at a fixed `--n` and never let it vary, because sample size is
+part of the measurement. And never let an automated job edit prompts, bump
+`prompts.version`, or change a model, since the whole point of the frozen
+config is that a human made every change to it deliberately.
+
+Log what the scheduled run did somewhere durable. A tripwire whose history
+lives only in a chat scrollback cannot tell you when something started.
+
+## The thing most first-timers get wrong
+
+You will run the retrievability report on a small site, see everything come
+back STRONG, and think you are in great shape.
+
+You are not. On a corpus where every page produces a single chunk, each
+embedding is an average of everything that page discusses, so the score cannot
+separate "answers this question" from "is on the same topic". During
+development a prompt asking how to sponsor matched an unrelated speaker
+biography at 0.547 and was labelled STRONG, on a site with no sponsorship page
+at all.
+
+The fix is more distinct pages, not lower thresholds. Retuning until a
+degenerate corpus produces a mixed-looking table hides the defect behind a
+plausible report. And `--calibrate` exists so you set the floors from your own
+distribution rather than trusting the shipped prior.
+
+If every prompt comes back STRONG, the report is not discriminating and is
+telling you nothing. Read `docs/retrievability.md` before you act on it.
+
 ## What this will not tell you
 
 The thresholds in the retrievability report are a prior taken from one small
