@@ -1,4 +1,4 @@
-# Growth Radar
+# LLM Visibility
 
 Measure whether AI assistants surface your brand when your buyers ask them
 questions, and diagnose why not.
